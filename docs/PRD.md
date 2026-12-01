@@ -49,10 +49,10 @@ Admins can list reservations by showtime, customer and status, and aggregate by 
 
 ## Learning milestones (implementation order)
 
-1. **Browse a seeded schedule:** schema migrations, keys, joins, date boundaries; return showtimes for a date from PostgreSQL.
-2. **Protect writes:** registration, login, admin seed and promotion; test role and ownership denials. Add catalog management and database-enforced room scheduling.
-3. **Reserve under contention:** transactions, row locking, expiry and all-or-nothing holds. Drive simultaneous requests from Go against independent PostgreSQL connections.
-4. **Settle and reverse payments:** simulator, duplicate results, expiry races, customer cutoff and admin cancellation. Test with a controlled clock rather than waiting ten minutes.
-5. **Reconcile reports:** compare SQL aggregates with known reservation and payment histories, including resale and late refunds. Inspect query plans before adding indexes for speed.
+1. [Browse a seeded schedule](milestones/01-browse-showtimes.md): schema migrations, keys, joins, date boundaries; return showtimes for a date from PostgreSQL.
+2. [Protect writes](milestones/02-manage-catalog.md): registration, login, admin seed and promotion; test role and ownership denials. Add catalog management and database-enforced room scheduling.
+3. [Reserve under contention](milestones/03-seat-holds.md): transactions, row locking, expiry and all-or-nothing holds. Drive simultaneous requests from Go against independent PostgreSQL connections.
+4. [Settle and reverse payments](milestones/04-payments-and-cancellations.md): simulator, duplicate results, expiry races, customer cutoff and admin cancellation. Test with a controlled clock rather than waiting ten minutes.
+5. [Reconcile reports](milestones/05-reservation-reporting.md): compare SQL aggregates with known reservation and payment histories, including resale and late refunds. Inspect query plans before adding indexes for speed.
 
 Working assumptions for these milestones: poster URLs rather than uploads, seeded rooms and categories rather than an auditorium editor, no cleaning buffer beyond scheduled end time. Revisit these if actual cinema operations require them.
