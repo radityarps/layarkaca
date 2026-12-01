@@ -6,6 +6,10 @@ Let a customer find a screening, pay for specific seats, and manage the reservat
 
 One cinema, multiple auditoriums, fixed numbered seats, one price per showtime derived from the auditorium category. Backend only: one Go application and PostgreSQL with handwritten SQL. No real card data, payment gateway, frontend, seat-tier pricing, or multi-cinema support in v1.
 
+## Delivery and verification
+
+Docker Compose is the required development and integration-test environment for every milestone; see the [runtime decision](adr/0003-docker-compose.md). Each slice must be demonstrable against the containerized API. Every added or changed endpoint ships with a matching request and expected response status in the [Postman contract](http-api.md). Collection checks complement, not replace, automated database and concurrency tests.
+
 ## Users and access
 
 | Actor | Allowed actions |

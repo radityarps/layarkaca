@@ -4,6 +4,8 @@ A movie reservation service for learning backend engineering with Go, concurrenc
 
 - [Product requirements and learning milestones](docs/PRD.md)
 - [Domain language](GLOSSARY.md)
+- [Docker Compose runtime decision](docs/adr/0003-docker-compose.md) (implementation starts in milestone 1)
+- [HTTP endpoint inventory and Postman instructions](docs/http-api.md) · [Importable Postman collection](postman/layarkaca.postman_collection.json)
 - Architecture decisions: [application boundaries](docs/adr/0001-application-boundaries.md) and [seat ownership](docs/adr/0002-seat-ownership.md)
 
 `apps/backend/` is the Go module. A future frontend will be a sibling app, not part of the Go build. There is no frontend toolchain or database setup yet.

@@ -25,7 +25,7 @@ Example fixture timezone: `Asia/Jakarta` (UTC+07:00), not a deployment decision.
 
 ## Build and verify
 
-1. Verify the existing Go health test. Set up a disposable PostgreSQL database, a repeatable migration for movies, auditoriums and showtimes, and a small development seed. Store screening instants with timezone-aware timestamps and link each screening to its movie and auditorium with foreign keys.
+1. Verify the existing Go health test. Deliver the Dockerfile and Compose services specified by the [runtime decision](../adr/0003-docker-compose.md). Verify `/health` and the seeded public schedule from host Postman, then run integration checks against an isolated Compose database. Set up a repeatable migration for movies, auditoriums and showtimes, and a small development seed. Store screening instants with timezone-aware timestamps and link each screening to its movie and auditorium with foreign keys.
 2. Exercise the HTTP handler anonymously against that database using the boundary fixtures above. Start with a failing example. Use handwritten SQL with bound interval endpoints; inspect which movie and auditorium each returned row actually refers to.
 3. Wire the read through the existing HTTP adapter, an application use case, and a PostgreSQL adapter in the monolith. Keep the SQL out of the handler. Verify filtering, ordering, empty results and invalid input at the HTTP boundary; keep the health check green.
 4. Document how to start from an empty database, migrate, seed, run the tests, and request the schedule. Done means another learner can reproduce the result and explain why filtering by UTC date alone loses the midnight screening.
